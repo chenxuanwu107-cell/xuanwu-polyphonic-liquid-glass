@@ -1,0 +1,491 @@
+/* SPDX-License-Identifier: LicenseRef-XCSOA-Individual-Independent-Professional-Use-0.1.0 */
+/*!
+ * Xuanwu Polyphonic Liquid Glass Design System v1.0
+ * Distilled via XCSOA ECD v0.1 from Chen Xuanwu's 45-page Multimodal Portfolio
+ * and mapped onto Apple iOS 26 / macOS 26-27 Liquid Glass HIG tokens.
+ *
+ * SPDX-License-Identifier: LicenseRef-XCSOA-Individual-Independent-Professional-Use-0.1.0
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 1. Grouped Ground Inversion (HIG + Aycock Open Negative Space) */
+  --xw-ground: #F2F2F7;
+  --xw-ground-deep: #E8EAEF;
+  --xw-surface: #FFFFFF;
+  --xw-surface-nested: #F6F6F9;
+
+  /* 2. Ambient Off-Screen Mesh (stormaref Rule 1: subtle uneven ground) */
+  --xw-mesh-indigo: rgba(88, 86, 214, 0.11);
+  --xw-mesh-teal: rgba(0, 195, 208, 0.09);
+  --xw-mesh-amber: rgba(255, 159, 10, 0.07);
+
+  /* 3. Four-Level Typography Ink Ladder (never < 400 weight, never < 11px) */
+  --xw-ink-1: #1D1D1F;
+  --xw-ink-2: #636368;
+  --xw-ink-3: #8A8A91;
+  --xw-ink-4: #AEAEB5;
+
+  /* 4. Hairline & Track Fills (0.5px low-alpha, never 1px solid grey boxes) */
+  --xw-hairline: rgba(60, 60, 67, 0.13);
+  --xw-track-fill: rgba(120, 120, 128, 0.11);
+  --xw-track-hover: rgba(120, 120, 128, 0.07);
+
+  /* 5. Rationed Semantic Accent (Page 40 Color Restraint: 1 primary CTA/bar) */
+  --xw-accent: #007AFF;
+  --xw-accent-strong: #0062CC;
+  --xw-accent-soft: rgba(0, 122, 255, 0.11);
+  --xw-on-accent: #FFFFFF;
+  --xw-destructive: #FF3B30;
+  --xw-destructive-soft: rgba(255, 59, 48, 0.11);
+  --xw-ok: #28CD41;
+  --xw-warn: #FF9500;
+
+  /* 6. Functional Chrome Liquid Glass (Colorless Tint + Uneven Bevel Rim) */
+  --xw-glass-fill: rgba(252, 252, 255, 0.68);
+  --xw-glass-opaque-fallback: rgba(248, 248, 252, 0.95);
+  --xw-glass-blur: saturate(180%) blur(28px);
+  --xw-glass-rim-tl: rgba(255, 255, 255, 0.88);
+  --xw-glass-rim-mid: rgba(255, 255, 255, 0.16);
+  --xw-glass-rim-br: rgba(255, 255, 255, 0.40);
+  --xw-glass-edge: rgba(24, 28, 38, 0.08);
+
+  /* 7. Ruth Asawa Displaced Dual-Layer Structural Shadow */
+  --xw-shadow-card: 0 1px 2px rgba(18, 22, 30, 0.04), 4px 12px 28px -6px rgba(18, 22, 30, 0.07);
+  --xw-shadow-chrome: 0 8px 26px rgba(18, 22, 30, 0.10), 0 1px 3px rgba(18, 22, 30, 0.05);
+
+  /* 8. Spatial Density Gradient Scale (Aycock limit curve: dense chrome -> airy canvas) */
+  --xw-radius-sm: 10px;
+  --xw-radius-md: 16px;
+  --xw-radius-lg: 22px;
+  --xw-radius-pill: 9999px;
+  --xw-gap-unit: 6px;
+  --xw-gap-group: 14px;
+  --xw-gap-voice: 26px;
+  --xw-gap-canvas: 36px;
+  --xw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --xw-ground: #0E0E12;
+    --xw-ground-deep: #15161C;
+    --xw-surface: #1B1C22;
+    --xw-surface-nested: #23242C;
+    --xw-ink-1: #F5F5F7;
+    --xw-ink-2: #A1A1AA;
+    --xw-ink-3: #7D7D87;
+    --xw-ink-4: #5C5C66;
+    --xw-hairline: rgba(255, 255, 255, 0.11);
+    --xw-track-fill: rgba(255, 255, 255, 0.10);
+    --xw-track-hover: rgba(255, 255, 255, 0.06);
+    --xw-glass-fill: rgba(32, 34, 42, 0.62);
+    --xw-glass-opaque-fallback: rgba(26, 27, 34, 0.96);
+    --xw-glass-rim-tl: rgba(255, 255, 255, 0.30);
+    --xw-glass-rim-mid: rgba(255, 255, 255, 0.06);
+    --xw-glass-rim-br: rgba(255, 255, 255, 0.14);
+    --xw-glass-edge: rgba(0, 0, 0, 0.36);
+    --xw-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 5px 14px 32px -6px rgba(0, 0, 0, 0.42);
+    --xw-shadow-chrome: 0 12px 32px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --xw-ground: #0E0E12;
+  --xw-ground-deep: #15161C;
+  --xw-surface: #1B1C22;
+  --xw-surface-nested: #23242C;
+  --xw-ink-1: #F5F5F7;
+  --xw-ink-2: #A1A1AA;
+  --xw-ink-3: #7D7D87;
+  --xw-ink-4: #5C5C66;
+  --xw-hairline: rgba(255, 255, 255, 0.11);
+  --xw-track-fill: rgba(255, 255, 255, 0.10);
+  --xw-track-hover: rgba(255, 255, 255, 0.06);
+  --xw-glass-fill: rgba(32, 34, 42, 0.62);
+  --xw-glass-opaque-fallback: rgba(26, 27, 34, 0.96);
+  --xw-glass-rim-tl: rgba(255, 255, 255, 0.30);
+  --xw-glass-rim-mid: rgba(255, 255, 255, 0.06);
+  --xw-glass-rim-br: rgba(255, 255, 255, 0.14);
+  --xw-glass-edge: rgba(0, 0, 0, 0.36);
+  --xw-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 5px 14px 32px -6px rgba(0, 0, 0, 0.42);
+  --xw-shadow-chrome: 0 12px 32px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.xw-ambient-ground {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  color: var(--xw-ink-1);
+  background-color: var(--xw-ground);
+  background-image:
+    radial-gradient(640px 440px at 10% 8%, var(--xw-mesh-indigo), transparent 72%),
+    radial-gradient(560px 420px at 88% 12%, var(--xw-mesh-teal), transparent 70%),
+    radial-gradient(620px 500px at 52% 94%, var(--xw-mesh-amber), transparent 75%),
+    linear-gradient(180deg, var(--xw-ground) 0%, var(--xw-ground-deep) 100%);
+  background-attachment: fixed;
+}
+
+/* Functional Layer Chrome ONLY: Liquid Glass Primitive */
+.xw-glass-chrome {
+  position: relative;
+  background: var(--xw-glass-fill);
+  -webkit-backdrop-filter: var(--xw-glass-blur);
+  backdrop-filter: var(--xw-glass-blur);
+  border: 0.5px solid var(--xw-glass-edge);
+  box-shadow:
+    inset 1px 1px 0 0 var(--xw-glass-rim-tl),
+    inset -1px -1px 0 0 var(--xw-glass-rim-br),
+    inset 0 0 0 0.5px var(--xw-glass-rim-mid),
+    var(--xw-shadow-chrome);
+}
+
+/* Children inside glass chrome NEVER paint competing surfaces (stormaref Rule 3) */
+.xw-glass-chrome .xw-chrome-item {
+  background: transparent;
+  border: none;
+}
+
+/* Mandatory Browser & Accessibility Fallbacks (xenitV1 Non-negotiables) */
+@supports not ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+  .xw-glass-chrome {
+    background: var(--xw-glass-opaque-fallback);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .xw-glass-chrome {
+    background: var(--xw-glass-opaque-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Sticky Top Functional Bar */
+.xw-topbar {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  max-width: 1460px;
+  margin: 12px auto 0;
+  padding: 10px 18px;
+  border-radius: var(--xw-radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--xw-gap-group);
+}
+
+.xw-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.xw-brand strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.xw-brand span {
+  font-size: 12px;
+  color: var(--xw-ink-2);
+}
+
+/* Asawa Unit -> Local Capsule Group */
+.xw-capsule-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--xw-radius-pill);
+  background: var(--xw-track-fill);
+}
+
+.xw-capsule-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 13px;
+  border-radius: var(--xw-radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--xw-ink-2);
+  text-decoration: none;
+  transition: background 180ms var(--xw-ease), color 180ms var(--xw-ease), transform 120ms var(--xw-ease);
+}
+
+.xw-capsule-tab:active {
+  transform: scale(0.97);
+}
+
+.xw-capsule-tab[aria-current="page"] {
+  background: var(--xw-surface);
+  color: var(--xw-ink-1);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Open Workspace Canvas with Implied Centre & Breathing Negative Space */
+.xw-shell {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: var(--xw-gap-canvas) 28px 56px;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: var(--xw-gap-canvas);
+  align-items: start;
+}
+
+.xw-sidebar {
+  position: sticky;
+  top: 84px;
+  padding: 14px;
+  border-radius: var(--xw-radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--xw-gap-unit);
+}
+
+.xw-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: var(--xw-radius-sm);
+  color: var(--xw-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 160ms var(--xw-ease), color 160ms var(--xw-ease);
+}
+
+.xw-nav-link:hover {
+  background: var(--xw-track-hover);
+  color: var(--xw-ink-1);
+}
+
+.xw-nav-link[aria-current="true"] {
+  background: var(--xw-accent-soft);
+  color: var(--xw-accent);
+  font-weight: 600;
+}
+
+/* Content Layer: STRICTLY OPAQUE (Never frosted!) */
+.xw-polyphonic-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--xw-gap-voice);
+  min-width: 0;
+}
+
+.xw-hero-header {
+  padding: 4px 6px 8px;
+}
+
+.xw-hero-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.024em;
+}
+
+.xw-hero-header p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--xw-ink-2);
+  max-width: 68ch;
+}
+
+/* Bach 4-Voice Polyphonic Parallel Grid */
+.xw-voice-lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--xw-gap-voice);
+}
+
+.xw-content-card {
+  background: var(--xw-surface);
+  border-radius: var(--xw-radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--xw-shadow-card);
+  border: 0.5px solid var(--xw-hairline);
+}
+
+.xw-voice-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.xw-voice-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+}
+
+.xw-voice-tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--xw-ink-3);
+}
+
+/* Metric Tiles inside Content Surface (Glue-Free Concealed Seams) */
+.xw-metric-cluster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.xw-metric-unit {
+  background: var(--xw-surface-nested);
+  border-radius: var(--xw-radius-md);
+  padding: 12px 14px;
+}
+
+.xw-metric-unit span {
+  display: block;
+  font-size: 12px;
+  color: var(--xw-ink-2);
+  margin-bottom: 4px;
+}
+
+.xw-metric-unit strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Inset Hairline List (0.5px low-alpha separator) */
+.xw-inset-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.xw-inset-list li {
+  padding: 10px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.xw-inset-list li + li {
+  border-top: 0.5px solid var(--xw-hairline);
+}
+
+.xw-sub {
+  color: var(--xw-ink-2);
+  font-size: 12px;
+}
+
+/* Buttons: Rationed Color + Tactile Press State */
+.xw-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.xw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 15px;
+  border-radius: var(--xw-radius-pill);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border: 0.5px solid var(--xw-hairline);
+  background: var(--xw-surface-nested);
+  color: var(--xw-ink-1);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 120ms var(--xw-ease), background 160ms var(--xw-ease);
+}
+
+.xw-btn:active {
+  transform: scale(0.97);
+}
+
+.xw-btn-primary {
+  background: var(--xw-accent);
+  color: var(--xw-on-accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.xw-btn-primary:hover {
+  background: var(--xw-accent-strong);
+}
+
+.xw-btn-destructive {
+  background: var(--xw-destructive-soft);
+  color: var(--xw-destructive);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.xw-input {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: var(--xw-radius-sm);
+  border: 0.5px solid var(--xw-hairline);
+  background: var(--xw-surface-nested);
+  color: var(--xw-ink-1);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+details.xw-fold {
+  margin-top: 10px;
+  background: var(--xw-surface-nested);
+  border-radius: var(--xw-radius-md);
+  padding: 9px 13px;
+}
+
+details.xw-fold summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--xw-ink-2);
+}
+
+@media (max-width: 920px) {
+  .xw-shell {
+    grid-template-columns: 1fr;
+    padding: 20px 16px 40px;
+  }
+  .xw-sidebar {
+    position: static;
+  }
+}

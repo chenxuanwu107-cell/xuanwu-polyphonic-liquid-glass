@@ -1,0 +1,90 @@
+{
+  "surface_id": "xuanwu_solo_workspace_demo",
+  "brand_title": "玄武 AI",
+  "brand_subtitle": "个人主权记忆工作台",
+  "hero_heading": "今日认知声部总览",
+  "hero_summary": "多声部并列呈现对话上下文、长期习惯轨迹与本地工具体检状态，保持宣纸级呼吸留白。",
+  "active_route": "overview",
+  "nav_items": [
+    [
+      "overview",
+      "主舞台"
+    ],
+    [
+      "memory",
+      "记忆"
+    ],
+    [
+      "tasks",
+      "任务"
+    ],
+    [
+      "connect",
+      "连接"
+    ]
+  ],
+  "voices": [
+    {
+      "voice_id": "v_dialogue",
+      "title_zh": "当前推进主线",
+      "voice_tag": "第一声部 · 实时对话",
+      "priority": "primary",
+      "metrics": [
+        {
+          "label": "活跃会话",
+          "value": "3",
+          "sublabel": "本地静默保护中"
+        },
+        {
+          "label": "今日归档记忆",
+          "value": "12",
+          "sublabel": "混合检索已同步"
+        }
+      ],
+      "records": [
+        {
+          "title": "Pelagic 水体着色与零掉帧校准",
+          "meta": "60.0 fps 稳态运行",
+          "badge": "进行中"
+        }
+      ],
+      "actions": [
+        {
+          "intent_code": "OPEN_MEMORY_REVIEW",
+          "label_zh": "查看记忆摘要",
+          "role": "primary"
+        },
+        {
+          "intent_code": "EXPORT_WEEKLY_HTML",
+          "label_zh": "导出网页版",
+          "role": "neutral"
+        }
+      ]
+    },
+    {
+      "voice_id": "v_diagnostics",
+      "title_zh": "工具与运行诊断",
+      "voice_tag": "第二声部 · 环境体检",
+      "priority": "secondary",
+      "records": [
+        {
+          "title": "本地模型与飞书连接自检",
+          "meta": "四项检查全部通过",
+          "badge": "正常"
+        }
+      ],
+      "fold_detail_title": "查看技术诊断元数据",
+      "fold_detail_lines": [
+        "本地推理与向量服务已就绪",
+        "只读存储保护已启用"
+      ],
+      "actions": [
+        {
+          "intent_code": "RUN_HEALTH_PROBE",
+          "label_zh": "检测连接状态",
+          "role": "neutral"
+        }
+      ]
+    }
+  ]
+}
